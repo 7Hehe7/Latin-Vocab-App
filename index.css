@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", serif;
+  --font-sans: "Manrope", sans-serif;
+
+  --color-primary: #3a6287;
+  --color-primary-dim: #2d567a;
+  --color-surface: #f8f9fe;
+  --color-surface-container: #f1f3fa;
+  --color-surface-container-low: #f1f3fa;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-surface: #2d333a;
+  --color-on-surface-variant: #5a6067;
+  --color-outline-variant: rgba(173, 178, 187, 0.15);
+
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased;
+  }
+}
+
+@utility shadow-soft {
+  box-shadow: 0 32px 64px -15px rgba(44, 62, 80, 0.08);
+}
+
+@utility glass {
+  @apply bg-white/50 backdrop-blur-md border border-outline-variant;
+}
+
+@utility glass-dark {
+  @apply bg-white/80 backdrop-blur-xl border border-outline-variant shadow-soft;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility perspective-1000 {
+  perspective: 1000px;
+}
+
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@utility backface-hidden {
+  backface-visibility: hidden;
+}
+
+@utility rotate-y-180 {
+  transform: rotateY(180deg);
+}
